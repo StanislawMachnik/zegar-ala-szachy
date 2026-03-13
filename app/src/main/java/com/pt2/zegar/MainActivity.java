@@ -36,7 +36,7 @@ public class MainActivity extends AppCompatActivity {
                     public void run() {
                         if(czyAktywny) {
                             ileSekund++;
-                            zegar.setText("" + ileSekund);
+                            zegar.setText(zwrocLadnyCzas(ileSekund));
                         }
                         handler.postDelayed(this, 1000);
                     }
@@ -69,5 +69,11 @@ public class MainActivity extends AppCompatActivity {
                     }
                 }
         );
+    }
+    private String zwrocLadnyCzas(int ileSekund){
+        int sekundy = ileSekund % 60;
+        int minuty = (ileSekund / 60) % 60;
+        int godziny = ileSekund / 3600;
+        return String.format("%02d:%02d:%02d", godziny, minuty, sekundy);
     }
 }
